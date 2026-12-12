@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Blocked</title>
+    <style>
+      body { margin: 0; height: 100vh; display: grid; place-items: center; background: #181818; color: #d4d4d4; font: 15px/1.5 "Segoe UI", system-ui, sans-serif; text-align: center; }
+      h1 { font-size: 22px; margin: 0 0 6px; color: #f0f0f0; }
+      p { margin: 0; color: #8b8b8b; }
+      #u { color: #e0a35c; overflow-wrap: anywhere; max-width: 80vw; }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h1>Not in this session</h1>
+      <p id="u"></p>
+      <p>Ask Claude to allow it.</p>
+    </div>
+    <script>
+      try { document.getElementById("u").textContent = new URL(new URLSearchParams(location.search).get("u")).host; } catch {}
+    </script>
+  </body>
+</html>

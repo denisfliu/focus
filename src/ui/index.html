@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:" />
+    <title>Focus</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body class="idle">
+    <section id="work">
+      <div id="tabbar">
+        <div id="tabs" role="tablist"></div>
+        <button id="newtab" title="New tab (Ctrl+T)" aria-label="New tab">+</button>
+        <span class="grow"></span>
+        <button id="fit" class="tool" title="Fit app to its pane (Ctrl+Alt+Enter)" aria-label="Fit app to its pane" hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6v-2.5h2.5M11 3.5h2.5v2.5M13.5 10v2.5h-2.5M5 12.5h-2.5v-2.5" /></svg>
+        </button>
+        <button id="splitr" class="tool" title="Split right (Ctrl+D)" aria-label="Split right">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="9" rx="1" /><path d="M8 3.5v9" /></svg>
+        </button>
+        <button id="splitd" class="tool" title="Split down (Ctrl+Shift+D)" aria-label="Split down">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="9" rx="1" /><path d="M2.5 8h11" /></svg>
+        </button>
+        <button id="closepane" class="tool" title="Close pane (Ctrl+Shift+W)" aria-label="Close pane" hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="9" rx="1" /><path d="M6 6l4 4M10 6l-4 4" /></svg>
+        </button>
+        <input id="savename" spellcheck="false" autocomplete="off" placeholder="Name this setup" aria-label="Name this setup" hidden />
+        <button id="save" class="tool" title="Save this tab as a setup" aria-label="Save this tab as a setup">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5h7v11l-3.5-2.6-3.5 2.6z" /></svg>
+        </button>
+        <span id="mini"></span>
+        <button id="chattoggle" class="tool" title="Show or hide Claude (Ctrl+Alt+Space)" aria-label="Show or hide Claude" aria-pressed="true">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="9" rx="1" /><path d="M10 3.5v9" /><path class="fill" d="M10 3.5h2.5a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H10z" /></svg>
+        </button>
+      </div>
+      <div id="navbar">
+        <button id="back" title="Back" aria-label="Back">&#8592;</button>
+        <button id="forward" title="Forward" aria-label="Forward">&#8594;</button>
+        <button id="reload" title="Reload" aria-label="Reload">&#8635;</button>
+        <input id="addr" spellcheck="false" autocomplete="off" aria-label="Address" />
+      </div>
+      <div id="content"></div>
+    </section>
+    <div id="split" title="Drag to resize"></div>
+    <aside id="chat">
+      <header id="status">
+        <div id="goal"></div>
+        <div id="meta"><span id="timer"></span><span id="progress"></span><span id="guard"></span></div>
+      </header>
+      <div id="msgs" aria-live="polite"></div>
+      <form id="composer">
+        <textarea id="input" rows="1" autofocus></textarea>
+        <button id="stop" type="button" title="Stop (Esc)" hidden>Stop</button>
+      </form>
+    </aside>
+    <script src="ui.js"></script>
+  </body>
+</html>
